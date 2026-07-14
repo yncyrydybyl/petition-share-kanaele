@@ -1,0 +1,7 @@
+# Claude Code / lokale Session-Artefakte
+.claude/
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+*.swp

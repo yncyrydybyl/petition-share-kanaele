@@ -1,0 +1,620 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Vergleich von 14 Petitionsplattformen: Welche Social-Media-Kanäle bieten sie zum Teilen an — X, Mastodon, Bluesky, Instagram, WhatsApp und mehr.">
+<script>
+  // Theme-Umschalter: respektiert OS-Präferenz, merkt sich die Wahl
+  (function(){try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}})();
+</script>
+<title>Petitionsplattformen &amp; ihre Share-Kanäle</title>
+<style>
+  :root {
+    --paper: #f2f4f7;
+    --card: #ffffff;
+    --ink: #1a2440;
+    --ink-soft: #4c5670;
+    --line: #d7dce6;
+    --accent: #2b50c7;
+    --accent-ink: #ffffff;
+    --accent-soft: #e4eafc;
+    --marker: #ffd84d;
+    --marker-ink: #4a3a00;
+    --nox: #f3e2e2;
+    --nox-ink: #8c3a3a;
+    --shadow: 0 1px 3px rgba(26, 36, 64, 0.10), 0 6px 18px rgba(26, 36, 64, 0.06);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --paper: #10141f;
+      --card: #181e2e;
+      --ink: #e4e8f2;
+      --ink-soft: #9aa4bd;
+      --line: #2b3349;
+      --accent: #8ca2ef;
+      --accent-ink: #10141f;
+      --accent-soft: #232d4d;
+      --marker: #8a6d1a;
+      --marker-ink: #ffe9a3;
+      --nox: #3a2426;
+      --nox-ink: #e0a0a0;
+      --shadow: 0 1px 3px rgba(0, 0, 0, 0.4), 0 6px 18px rgba(0, 0, 0, 0.3);
+    }
+  }
+  :root[data-theme="dark"] {
+    --paper: #10141f;
+    --card: #181e2e;
+    --ink: #e4e8f2;
+    --ink-soft: #9aa4bd;
+    --line: #2b3349;
+    --accent: #8ca2ef;
+    --accent-ink: #10141f;
+    --accent-soft: #232d4d;
+    --marker: #8a6d1a;
+    --marker-ink: #ffe9a3;
+    --nox: #3a2426;
+    --nox-ink: #e0a0a0;
+    --shadow: 0 1px 3px rgba(0, 0, 0, 0.4), 0 6px 18px rgba(0, 0, 0, 0.3);
+  }
+  :root[data-theme="light"] {
+    --paper: #f2f4f7;
+    --card: #ffffff;
+    --ink: #1a2440;
+    --ink-soft: #4c5670;
+    --line: #d7dce6;
+    --accent: #2b50c7;
+    --accent-ink: #ffffff;
+    --accent-soft: #e4eafc;
+    --marker: #ffd84d;
+    --marker-ink: #4a3a00;
+    --nox: #f3e2e2;
+    --nox-ink: #8c3a3a;
+    --shadow: 0 1px 3px rgba(26, 36, 64, 0.10), 0 6px 18px rgba(26, 36, 64, 0.06);
+  }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font: 16px/1.55 -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    margin: 0;
+  }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 40px 24px 64px; }
+  .cond {
+    font-family: "Avenir Next Condensed", "Arial Narrow", "Roboto Condensed", "Liberation Sans Narrow", sans-serif;
+  }
+  header { position: relative; border-bottom: 3px solid var(--ink); padding-bottom: 24px; margin-bottom: 28px; }
+  .theme-toggle {
+    position: absolute; top: 0; right: 0;
+    font-family: "Avenir Next Condensed", "Arial Narrow", "Roboto Condensed", sans-serif;
+    font-size: 0.78rem; font-weight: 600;
+    text-transform: uppercase; letter-spacing: 0.1em;
+    background: transparent; color: var(--ink-soft);
+    border: 1.5px solid var(--line); border-radius: 3px;
+    padding: 6px 12px; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 7px;
+  }
+  .theme-toggle::before { content: "◐"; font-size: 1rem; line-height: 1; }
+  .theme-toggle:hover, .theme-toggle:focus-visible { color: var(--accent); border-color: var(--accent); }
+  .theme-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .eyebrow {
+    font-family: "Avenir Next Condensed", "Arial Narrow", "Roboto Condensed", sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    font-size: 0.8rem;
+    color: var(--accent);
+    font-weight: 600;
+    margin: 0 0 6px;
+  }
+  h1 {
+    font-family: "Avenir Next Condensed", "Arial Narrow", "Roboto Condensed", sans-serif;
+    font-size: clamp(2.1rem, 5vw, 3.4rem);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+    margin: 0 0 12px;
+    text-wrap: balance;
+    text-transform: uppercase;
+  }
+  .lede { max-width: 62ch; color: var(--ink-soft); margin: 0; }
+  .stats {
+    display: flex; flex-wrap: wrap; gap: 12px;
+    margin: 24px 0 36px;
+  }
+  .stat {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--accent);
+    padding: 10px 16px;
+    flex: 1 1 150px;
+    min-width: 150px;
+  }
+  .stat b {
+    display: block;
+    font-family: "Avenir Next Condensed", "Arial Narrow", "Roboto Condensed", sans-serif;
+    font-size: 1.7rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.1;
+  }
+  .stat span { font-size: 0.82rem; color: var(--ink-soft); }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+    gap: 22px;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+  }
+  .shot { position: relative; border-bottom: 1px solid var(--line); }
+  .shot img { display: block; width: 100%; height: auto; }
+  .shot .tag {
+    position: absolute; top: 10px; left: 10px;
+    background: var(--ink); color: var(--paper);
+    font-family: "Avenir Next Condensed", "Arial Narrow", "Roboto Condensed", sans-serif;
+    font-size: 0.72rem; font-weight: 600;
+    text-transform: uppercase; letter-spacing: 0.1em;
+    padding: 3px 9px;
+  }
+  .card-body { padding: 18px 18px 20px; display: flex; flex-direction: column; gap: 12px; flex: 1; }
+  .card h2 {
+    font-family: "Avenir Next Condensed", "Arial Narrow", "Roboto Condensed", sans-serif;
+    font-size: 1.45rem; font-weight: 700; margin: 0; line-height: 1.15;
+  }
+  .card h2 small { display: block; font-size: 0.78rem; font-weight: 600; color: var(--ink-soft); text-transform: uppercase; letter-spacing: 0.1em; margin-top: 3px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+  .chip {
+    font-size: 0.74rem; font-weight: 600;
+    border: 1px solid var(--line);
+    color: var(--ink-soft);
+    padding: 2px 8px;
+    border-radius: 3px;
+    white-space: nowrap;
+  }
+  .chip--fedi { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+  .chip--nox { background: var(--nox); border-color: transparent; color: var(--nox-ink); text-decoration: line-through; }
+  .note {
+    background: var(--marker); color: var(--marker-ink);
+    font-size: 0.82rem; line-height: 1.45;
+    padding: 8px 12px;
+    margin: 0;
+  }
+  .links { margin-top: auto; display: flex; gap: 10px; flex-wrap: wrap; }
+  .btn {
+    font-family: "Avenir Next Condensed", "Arial Narrow", "Roboto Condensed", sans-serif;
+    font-size: 0.86rem; font-weight: 600;
+    text-transform: uppercase; letter-spacing: 0.08em;
+    text-decoration: none;
+    padding: 7px 14px;
+    border: 1.5px solid var(--accent);
+    color: var(--accent);
+  }
+  .btn--primary { background: var(--accent); color: var(--accent-ink); }
+  .btn:hover, .btn:focus-visible { filter: brightness(1.12); }
+  .btn:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+  a { color: var(--accent); }
+  footer {
+    margin-top: 48px;
+    border-top: 1px solid var(--line);
+    padding-top: 20px;
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+    max-width: 75ch;
+  }
+  .legend { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; font-size: 0.78rem; color: var(--ink-soft); margin-top: 14px; }
+
+  .context { margin-bottom: 44px; }
+  .context-h {
+    font-family: "Avenir Next Condensed", "Arial Narrow", "Roboto Condensed", sans-serif;
+    font-size: clamp(1.4rem, 3vw, 1.9rem);
+    font-weight: 700;
+    text-transform: uppercase;
+    margin: 2px 0 12px;
+    text-wrap: balance;
+  }
+  .context-lede { max-width: 74ch; color: var(--ink-soft); margin: 0 0 18px; }
+  .context-lede a { color: var(--accent); font-weight: 600; }
+  .reasons {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+    margin: 0 0 28px;
+  }
+  .reason {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-top: 3px solid var(--nox-ink);
+    padding: 14px 16px;
+  }
+  .reason b {
+    display: block;
+    font-family: "Avenir Next Condensed", "Arial Narrow", "Roboto Condensed", sans-serif;
+    font-size: 1rem;
+    margin-bottom: 6px;
+  }
+  .reason p { margin: 0; font-size: 0.85rem; color: var(--ink-soft); }
+  .compare {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border: 1px solid var(--line);
+    margin-bottom: 14px;
+  }
+  .compare-col { padding: 18px 22px; }
+  .compare-col--mastodon { background: var(--accent-soft); border-right: 1px solid var(--line); }
+  .compare-col--bluesky { background: var(--card); }
+  .compare-col h3 {
+    font-family: "Avenir Next Condensed", "Arial Narrow", "Roboto Condensed", sans-serif;
+    text-transform: uppercase;
+    font-size: 1.15rem;
+    margin: 0 0 10px;
+  }
+  .compare-col--mastodon h3 { color: var(--accent); }
+  .compare-col ul { margin: 0; padding-left: 18px; font-size: 0.86rem; line-height: 1.5; display: flex; flex-direction: column; gap: 7px; }
+  .source-note { font-size: 0.8rem; color: var(--ink-soft); margin: 0; max-width: 74ch; }
+  .source-note a { color: var(--accent); }
+  @media (max-width: 620px) {
+    .compare { grid-template-columns: 1fr; }
+    .compare-col--mastodon { border-right: none; border-bottom: 1px solid var(--line); }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+
+<div class="wrap">
+  <header>
+    <button type="button" id="themeToggle" class="theme-toggle" aria-label="Zwischen hellem und dunklem Design wechseln">
+      <span class="theme-toggle__label">Design</span>
+    </button>
+    <p class="eyebrow">Recherche · Stand 13. Juli 2026</p>
+    <h1>Petitionsplattformen &amp; ihre Share-Kanäle</h1>
+    <p class="lede">14 Petitionsplattformen im Vergleich: Welche Teilen-Buttons bieten sie auf ihren Petitionsseiten an — X, Mastodon, Bluesky, Instagram, WhatsApp &amp; Co.? Grundlage ist die Analyse je einer echten Petitionsseite pro Plattform (HTML, Share-Intents und JavaScript-Konfiguration).</p>
+    <div class="legend">
+      <span><span class="chip chip--fedi">Bluesky</span> neue/dezentrale Netzwerke</span>
+      <span><span class="chip chip--nox">X entfernt</span> Plattform hat den X-Button abgeschafft</span>
+      <span><span class="chip">WhatsApp</span> angebotener Share-Kanal</span>
+    </div>
+  </header>
+
+  <div class="stats">
+    <div class="stat"><b>11 / 14</b><span>bieten WhatsApp an</span></div>
+    <div class="stat"><b>7 / 14</b><span>haben einen Bluesky-Button</span></div>
+    <div class="stat"><b>6 / 14</b><span>haben den X-Button entfernt</span></div>
+    <div class="stat"><b>3 / 14</b><span>teilen nach Instagram</span></div>
+    <div class="stat"><b>1 / 14</b><span>unterstützt Mastodon (openPetition)</span></div>
+  </div>
+
+  <section class="context">
+    <p class="eyebrow">Hintergrund</p>
+    <h2 class="context-h">Warum verschwindet der X-Button?</h2>
+    <p class="context-lede">Sechs der 14 Plattformen bieten X/Twitter inzwischen gar nicht mehr an — ausgerechnet die Plattformen mit dem stärksten Aktivismus-Anspruch. Die Kampagnenseite <a href="https://xodus.online/where-to/#alternatives" target="_blank" rel="noopener">xodus.online</a>, die zum Umzug von X aufruft, nennt vier Gründe, die sich mit dieser Recherche decken:</p>
+    <div class="reasons">
+      <div class="reason"><b>Undurchsichtige Algorithmen</b><p>Black-Box-Feeds zeigen, was Eigentümer und Werbetreibende wollen — nicht, was Nutzer:innen wirklich interessiert.</p></div>
+      <div class="reason"><b>Extremismus-Verstärkung</b><p>Studien in Deutschland und Großbritannien fanden, dass X rechte bzw. AfD-nahe Inhalte gegenüber neutralen Accounts bevorzugt ausspielt.</p></div>
+      <div class="reason"><b>Schwache Moderation</b><p>Fact-Checking wird vernachlässigt, weil Sensationalismus die Verweildauer erhöht — das Geschäftsmodell belohnt das.</p></div>
+      <div class="reason"><b>Getriebener Konsum</b><p>Werbefinanzierte Plattformen optimieren gezielt auf Überkonsum, besonders bei jungen Nutzer:innen.</p></div>
+    </div>
+
+    <p class="context-lede">Als Alternativen bleiben vor allem zwei übrig — und sie unterscheiden sich fundamental:</p>
+    <div class="compare">
+      <div class="compare-col compare-col--mastodon">
+        <h3>Mastodon</h3>
+        <ul>
+          <li>Teil des Fediverse — ein Konto reicht auch für Pixelfed, PeerTube &amp; Co.</li>
+          <li>Chronologischer Feed statt Black-Box-Algorithmus, Sortierung über Listen &amp; Hashtags</li>
+          <li>Dezentrale Moderation: Serverwechsel möglich, ohne das eigene Netzwerk zu verlieren</li>
+          <li>Open Source, viele Server gemeinnützig betrieben</li>
+          <li>Reichweite: einige Hunderttausend aktive Nutzer:innen</li>
+        </ul>
+      </div>
+      <div class="compare-col compare-col--bluesky">
+        <h3>Bluesky</h3>
+        <ul>
+          <li>Millionen aktive Nutzer:innen — deutlich größere Reichweite als Mastodon</li>
+          <li>Offene, editierbare Feed-Algorithmen von Drittanbietern wählbar</li>
+          <li>Moderation bleibt zentral bei der Bluesky Corporation</li>
+          <li>Gewinnorientiertes Unternehmen, kein Fediverse-Anschluss</li>
+        </ul>
+      </div>
+    </div>
+    <p class="source-note">Argumente, Zitate und Vergleich: <a href="https://xodus.online/where-to/#alternatives" target="_blank" rel="noopener">xodus.online/where-to</a> — dort auch weitere Fediverse-Alternativen wie Pixelfed (Instagram), PeerTube (YouTube) und Loops (TikTok), die bislang keine der untersuchten Petitionsplattformen als Share-Ziel anbietet.</p>
+  </section>
+
+  <div class="grid">
+
+    <article class="card">
+      <div class="shot"><span class="tag">DE · gemeinnützig</span><img src="assets/openpetition.jpg" alt="Screenshot einer Petitionsseite auf openPetition.de" loading="lazy" width="640" height="430"></div>
+      <div class="card-body">
+        <h2>openPetition<small>openpetition.de</small></h2>
+        <ul class="chips">
+          <li class="chip chip--nox">X entfernt</li>
+          <li class="chip">Facebook</li>
+          <li class="chip">WhatsApp</li>
+          <li class="chip">Telegram</li>
+          <li class="chip chip--fedi">Mastodon</li>
+          <li class="chip chip--fedi">Bluesky</li>
+          <li class="chip">LinkedIn</li>
+          <li class="chip">E-Mail</li>
+          <li class="chip">Link kopieren</li>
+        </ul>
+        <p class="note">Einzige untersuchte Plattform mit Mastodon-Button — gelöst über den Dienst mastodonshare.com.</p>
+        <div class="links">
+          <a class="btn btn--primary" href="https://www.openpetition.de/" target="_blank" rel="noopener">Zur Plattform</a>
+          <a class="btn" href="https://www.openpetition.de/petition/online/spaethsche-baumschulen-muss-gruenes-zentrum-bleiben-keine-bebauung" target="_blank" rel="noopener">Beispiel-Petition</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="shot"><span class="tag">US · weltweit</span><img src="assets/change.jpg" alt="Screenshot einer Petitionsseite auf Change.org" loading="lazy" width="640" height="430"></div>
+      <div class="card-body">
+        <h2>Change.org<small>change.org</small></h2>
+        <ul class="chips">
+          <li class="chip">X / Twitter</li>
+          <li class="chip">Facebook</li>
+          <li class="chip">Messenger</li>
+          <li class="chip">WhatsApp</li>
+          <li class="chip">Instagram</li>
+          <li class="chip">SMS</li>
+          <li class="chip">E-Mail</li>
+          <li class="chip">Link kopieren</li>
+          <li class="chip">Nativer Share</li>
+        </ul>
+        <p class="note">Größte kommerzielle Plattform; einzige der Großen mit Instagram im Standard-Share-Set.</p>
+        <div class="links">
+          <a class="btn btn--primary" href="https://www.change.org/" target="_blank" rel="noopener">Zur Plattform</a>
+          <a class="btn" href="https://www.change.org/p/justice-for-george-floyd" target="_blank" rel="noopener">Beispiel-Petition</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="shot"><span class="tag">DE · gemeinnützig</span><img src="assets/innn.jpg" alt="Screenshot einer Petitionsseite auf innn.it" loading="lazy" width="640" height="430"></div>
+      <div class="card-body">
+        <h2>innn.it<small>innn.it</small></h2>
+        <ul class="chips">
+          <li class="chip chip--nox">X entfernt</li>
+          <li class="chip">Facebook</li>
+          <li class="chip">WhatsApp</li>
+          <li class="chip">Signal</li>
+          <li class="chip">Instagram</li>
+          <li class="chip">TikTok</li>
+          <li class="chip">E-Mail</li>
+        </ul>
+        <p class="note">Kreativste Lösung: erzeugt eine herunterladbare Petitions-Grafik fürs Teilen auf Instagram. Einzige Plattform mit TikTok und Signal.</p>
+        <div class="links">
+          <a class="btn btn--primary" href="https://innn.it/" target="_blank" rel="noopener">Zur Plattform</a>
+          <a class="btn" href="https://innn.it/afdverbot" target="_blank" rel="noopener">Beispiel-Petition</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="shot"><span class="tag">DE · Campact</span><img src="assets/weact.jpg" alt="Screenshot einer Petitionsseite auf WeAct von Campact" loading="lazy" width="640" height="430"></div>
+      <div class="card-body">
+        <h2>WeAct<small>weact.campact.de</small></h2>
+        <ul class="chips">
+          <li class="chip chip--nox">X entfernt</li>
+          <li class="chip">Facebook</li>
+          <li class="chip">WhatsApp</li>
+          <li class="chip chip--fedi">Bluesky</li>
+          <li class="chip">E-Mail</li>
+          <li class="chip">Link kopieren</li>
+        </ul>
+        <div class="links">
+          <a class="btn btn--primary" href="https://weact.campact.de/" target="_blank" rel="noopener">Zur Plattform</a>
+          <a class="btn" href="https://weact.campact.de/petitions/geflugelindustrie-bedroht-kraniche" target="_blank" rel="noopener">Beispiel-Petition</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="shot"><span class="tag">DE · amtlich</span><img src="assets/bundestag.jpg" alt="Screenshot einer Petitionsseite auf ePetitionen des Deutschen Bundestags" loading="lazy" width="640" height="430"></div>
+      <div class="card-body">
+        <h2>ePetitionen Bundestag<small>epetitionen.bundestag.de</small></h2>
+        <ul class="chips">
+          <li class="chip">X / Twitter</li>
+          <li class="chip">Facebook</li>
+          <li class="chip">WhatsApp</li>
+          <li class="chip">E-Mail</li>
+        </ul>
+        <div class="links">
+          <a class="btn btn--primary" href="https://epetitionen.bundestag.de/" target="_blank" rel="noopener">Zur Plattform</a>
+          <a class="btn" href="https://epetitionen.bundestag.de/petitionen/_2025/_03/_27/Petition_179709.html" target="_blank" rel="noopener">Beispiel-Petition</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="shot"><span class="tag">UK · amtlich</span><img src="assets/ukparl.jpg" alt="Screenshot einer Petitionsseite des britischen Parlaments" loading="lazy" width="640" height="430"></div>
+      <div class="card-body">
+        <h2>UK Parliament Petitions<small>petition.parliament.uk</small></h2>
+        <ul class="chips">
+          <li class="chip">Nativer Share (Gerät)</li>
+          <li class="chip">Link kopieren</li>
+        </ul>
+        <p class="note">Bewusst neutral: keine Plattform-Buttons, nur der Teilen-Dialog des Geräts (Web-Share-API).</p>
+        <div class="links">
+          <a class="btn btn--primary" href="https://petition.parliament.uk/" target="_blank" rel="noopener">Zur Plattform</a>
+          <a class="btn" href="https://petition.parliament.uk/petitions/759783" target="_blank" rel="noopener">Beispiel-Petition</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="shot"><span class="tag">Global</span><img src="assets/avaaz.jpg" alt="Screenshot einer Kampagnenseite auf Avaaz" loading="lazy" width="640" height="430"></div>
+      <div class="card-body">
+        <h2>Avaaz<small>avaaz.org</small></h2>
+        <ul class="chips">
+          <li class="chip">X / Twitter</li>
+          <li class="chip">Facebook</li>
+          <li class="chip">WhatsApp</li>
+          <li class="chip chip--fedi">Bluesky</li>
+          <li class="chip">SMS</li>
+          <li class="chip">LINE</li>
+          <li class="chip">E-Mail</li>
+          <li class="chip">Link kopieren</li>
+        </ul>
+        <p class="note">Einzige Plattform mit LINE-Button (v.&nbsp;a. für Japan/Südostasien relevant).</p>
+        <div class="links">
+          <a class="btn btn--primary" href="https://secure.avaaz.org/" target="_blank" rel="noopener">Zur Plattform</a>
+          <a class="btn" href="https://secure.avaaz.org/campaign/en/palestine_recognition_now_loc/" target="_blank" rel="noopener">Beispiel-Kampagne</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="shot"><span class="tag">US</span><img src="assets/care2.jpg" alt="Screenshot einer Petitionsseite auf ThePetitionSite von Care2" loading="lazy" width="640" height="430"></div>
+      <div class="card-body">
+        <h2>Care2 / ThePetitionSite<small>thepetitionsite.com</small></h2>
+        <ul class="chips">
+          <li class="chip">X / Twitter</li>
+          <li class="chip">Facebook</li>
+          <li class="chip">E-Mail</li>
+        </ul>
+        <div class="links">
+          <a class="btn btn--primary" href="https://www.thepetitionsite.com/" target="_blank" rel="noopener">Zur Plattform</a>
+          <a class="btn" href="https://www.thepetitionsite.com/357/468/971/stop-drilling-oil-for-war-that-could-push-rices-whales-to-extinction/" target="_blank" rel="noopener">Beispiel-Petition</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="shot"><span class="tag">US</span><img src="assets/moveon.jpg" alt="Screenshot einer Petitionsseite auf MoveOn" loading="lazy" width="640" height="430"></div>
+      <div class="card-body">
+        <h2>MoveOn<small>sign.moveon.org</small></h2>
+        <ul class="chips">
+          <li class="chip chip--nox">X entfernt</li>
+          <li class="chip">Facebook</li>
+          <li class="chip">Messenger</li>
+          <li class="chip">WhatsApp</li>
+          <li class="chip chip--fedi">Bluesky</li>
+          <li class="chip">E-Mail</li>
+        </ul>
+        <div class="links">
+          <a class="btn btn--primary" href="https://sign.moveon.org/" target="_blank" rel="noopener">Zur Plattform</a>
+          <a class="btn" href="https://sign.moveon.org/petitions/kimmel" target="_blank" rel="noopener">Beispiel-Petition</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="shot"><span class="tag">UK</span><img src="assets/38degrees.jpg" alt="Screenshot einer Petitionsseite auf 38 Degrees" loading="lazy" width="640" height="430"></div>
+      <div class="card-body">
+        <h2>38 Degrees<small>you.38degrees.org.uk</small></h2>
+        <ul class="chips">
+          <li class="chip">X / Twitter</li>
+          <li class="chip">Facebook</li>
+          <li class="chip">Messenger</li>
+          <li class="chip">WhatsApp</li>
+          <li class="chip chip--fedi">Bluesky</li>
+          <li class="chip">E-Mail</li>
+        </ul>
+        <div class="links">
+          <a class="btn btn--primary" href="https://you.38degrees.org.uk/" target="_blank" rel="noopener">Zur Plattform</a>
+          <a class="btn" href="https://you.38degrees.org.uk/petitions/child-first-safe-child-contact-saves-lives" target="_blank" rel="noopener">Beispiel-Petition</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="shot"><span class="tag">AT</span><img src="assets/aufstehn.jpg" alt="Screenshot einer Petitionsseite auf mein aufstehn" loading="lazy" width="640" height="430"></div>
+      <div class="card-body">
+        <h2>mein #aufstehn<small>mein.aufstehn.at</small></h2>
+        <ul class="chips">
+          <li class="chip chip--nox">X entfernt</li>
+          <li class="chip">WhatsApp</li>
+          <li class="chip chip--fedi">Bluesky</li>
+          <li class="chip">E-Mail</li>
+          <li class="chip">Nativer Share</li>
+        </ul>
+        <p class="note">Verzichtet als einzige auch auf den Facebook-Button — „Mit einer anderen App teilen" übernimmt den Rest.</p>
+        <div class="links">
+          <a class="btn btn--primary" href="https://mein.aufstehn.at/" target="_blank" rel="noopener">Zur Plattform</a>
+          <a class="btn" href="https://mein.aufstehn.at/petitions/stoppt-die-vorarbeiten-lobau-bleibt" target="_blank" rel="noopener">Beispiel-Petition</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="shot"><span class="tag">Global · ehem. SumOfUs</span><img src="assets/eko.jpg" alt="Screenshot einer Kampagnenseite auf Eko" loading="lazy" width="640" height="430"></div>
+      <div class="card-body">
+        <h2>Eko<small>actions.eko.org</small></h2>
+        <ul class="chips">
+          <li class="chip chip--nox">X entfernt</li>
+          <li class="chip">Facebook</li>
+          <li class="chip">WhatsApp</li>
+          <li class="chip">Instagram</li>
+          <li class="chip chip--fedi">Bluesky</li>
+          <li class="chip">E-Mail</li>
+          <li class="chip">Link kopieren</li>
+        </ul>
+        <div class="links">
+          <a class="btn btn--primary" href="https://www.eko.org/" target="_blank" rel="noopener">Zur Plattform</a>
+          <a class="btn" href="https://actions.eko.org/a/buy-and-protect-the-most-species-rich-place-on-earth-10" target="_blank" rel="noopener">Beispiel-Kampagne</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="shot"><span class="tag">ES · Global</span><img src="assets/citizengo.jpg" alt="Screenshot einer Petitionsseite auf CitizenGO" loading="lazy" width="640" height="430"></div>
+      <div class="card-body">
+        <h2>CitizenGO<small>citizengo.org</small></h2>
+        <ul class="chips">
+          <li class="chip">X / Twitter</li>
+          <li class="chip">Facebook</li>
+          <li class="chip">WhatsApp</li>
+          <li class="chip">SMS</li>
+          <li class="chip">E-Mail</li>
+          <li class="chip">Link kopieren</li>
+        </ul>
+        <p class="note">Share-Buttons erscheinen v.&nbsp;a. auf der Danke-Seite nach dem Unterzeichnen (aus dem JavaScript-Bundle ermittelt).</p>
+        <div class="links">
+          <a class="btn btn--primary" href="https://citizengo.org/" target="_blank" rel="noopener">Zur Plattform</a>
+          <a class="btn" href="https://citizengo.org/en-us/ot/18376-kick-lgbt-ideology-out-of-the-fifa-world-cup-" target="_blank" rel="noopener">Beispiel-Petition</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="shot"><span class="tag">UK · seit 2000</span><img src="assets/gopetition.jpg" alt="Screenshot einer Petitionsseite auf GoPetition" loading="lazy" width="640" height="430"></div>
+      <div class="card-body">
+        <h2>GoPetition<small>gopetition.com</small></h2>
+        <ul class="chips">
+          <li class="chip chip--nox">Kein Button funktioniert</li>
+        </ul>
+        <p class="note">War beim ersten Abruf per HTTP 500 nicht erreichbar, inzwischen wieder online. Die Seite bindet aber weiterhin das Sharing-Widget „AddThis" ein, dessen Server (<code>s7.addthis.com</code>) nicht mehr antwortet — es erscheint kein einziger Share-Button. Damit ist GoPetition die einzige Plattform ohne funktionierendes Teilen.</p>
+        <div class="links">
+          <a class="btn btn--primary" href="https://www.gopetition.com/" target="_blank" rel="noopener">Zur Plattform</a>
+          <a class="btn" href="https://www.gopetition.com/petitions/give-them-justice-petition.html" target="_blank" rel="noopener">Beispiel-Petition</a>
+        </div>
+      </div>
+    </article>
+
+  </div>
+
+  <footer>
+    <p><strong>Methodik:</strong> Pro Plattform wurde am 11.&nbsp;Juli 2026 eine echte Petitionsseite abgerufen und deren HTML bzw. JavaScript auf Share-Intents (z.&nbsp;B. <code>bsky.app/intent/compose</code>, <code>facebook.com/sharer</code>, <code>mastodonshare.com</code>) und Share-Button-Konfigurationen untersucht; am 13.&nbsp;Juli 2026 wurden alle Befunde erneut geprüft (GoPetition inzwischen wieder erreichbar, dafür Sharing-Widget defekt; ein fehlender „X entfernt"-Hinweis bei innn.it ergänzt). Reine „Folge uns“-Links im Footer zählen nicht als Share-Funktion. Einzelne Buttons können je nach Kontext (Danke-Seite, mobile Ansicht) abweichen. Die Screenshots zeigen die untersuchten Beispielseiten, teils mit Cookie-Bannern.</p>
+    <p><strong>Quelle Hintergrund-Argumente:</strong> <a href="https://xodus.online/where-to/#alternatives" target="_blank" rel="noopener">xodus.online/where-to</a>, aufgerufen 13.&nbsp;Juli 2026. Xodus ist eine Kampagnenseite, die zum Verlassen von X aufruft und Fediverse-Alternativen vorstellt — die im Abschnitt „Warum verschwindet der X-Button?“ zitierten Argumente und der Mastodon/Bluesky-Vergleich stammen von dort.</p>
+  </footer>
+</div>
+
+<script>
+  (function(){
+    var btn = document.getElementById("themeToggle");
+    if(!btn) return;
+    function current(){
+      var set = document.documentElement.getAttribute("data-theme");
+      if(set) return set;
+      return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    }
+    btn.addEventListener("click", function(){
+      var next = current() === "dark" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", next);
+      try { localStorage.setItem("theme", next); } catch(e){}
+    });
+  })();
+</script>
+</body>
+</html>
